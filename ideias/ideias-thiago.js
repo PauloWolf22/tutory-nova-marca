@@ -52,9 +52,9 @@ window.IDEIAS_THIAGO = {
       objetivo: 'Mostrar que montar o conteúdo na Hub é rápido, contado por um mentor real e não pela marca.',
       formato: '16:9', duracao: '45 a 60 s', canal: 'YouTube, Reels (corte 9:16) e anúncio',
       topicos: [
-        'Abre com o mentor cronometrando algo do ofício dele (corrigir uma redação, montar um simulado).',
+        'Abre com o mentor fazendo alguma tarefa do seu dia a dia (indo para a academia, fazendo compras no shopping, em uma consulta médica).',
         'Ele conta que achou que ia demorar para montar a área dos alunos.',
-        'Cortes curtos da tela real da Hub sendo montada (tempo real, medido na gravação).',
+        'O mentor volta a fazer a tarefa.',
         '"Esperei a parte difícil. Ela não veio." O mentor volta a ensinar.',
         'Fecho limpo: "Ensinar é humano." e a logo.'
       ],
@@ -97,7 +97,7 @@ window.IDEIAS_THIAGO = {
   topicos: [
     { texto: 'Esquete: o time da Tutory criando flashcards para tudo (ref. Super Bowl da Base44)', formato: '16:9 + 9:16', prioridade: 'média' },
     { texto: 'Sua plataforma com o seu nome: a marca do mentor dentro da Hub (ref. "app com o seu nome")', formato: '16:9', prioridade: 'alta' },
-    { texto: 'Um dia de mentor com a Hub, narrado em primeira pessoa (ref. Superagente)', formato: '9:16', prioridade: 'alta' },
+    { texto: 'Um dia com a IA da Tutory, narrado em primeira pessoa (ref. Superagente)', formato: '9:16', prioridade: 'alta' },
     { texto: 'Filme de produto com telas reais e tipografia grande (ref. "Lindo desde o primeiro prompt")', formato: '16:9', prioridade: 'média' },
     { texto: 'Abertura com o pedido digitado em letra gigante: "flashcards de direito constitucional|"', formato: '9:16', prioridade: 'média' },
     { texto: 'Cortes de 30 s das histórias de mentor para Reels', formato: '9:16', prioridade: 'alta' },

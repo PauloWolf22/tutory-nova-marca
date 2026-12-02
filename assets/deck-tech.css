@@ -142,3 +142,36 @@ body.mostra-dock #hud{opacity:0}
 #neural-voo{display:none}
 #neural-voo{transition:opacity .2s linear}
 @media print{#neural-fundo,#neural-voo{display:none!important}}
+
+/* v8 · assinatura com o cérebro 3D (assets/cerebro3d.js) */
+#assinatura .etapas{position:absolute;left:0;right:0;top:965px;z-index:2;display:none;justify-content:center;gap:54px;pointer-events:none;
+  font:500 15px/1 'JetBrains Mono',ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+#assinatura .etapas span{color:rgba(245,247,251,.28);transition:color .6s ease}
+#assinatura .etapas span.on{color:rgba(140,190,255,.95)}
+#assinatura.c3d .etapas{display:flex}
+#assinatura.c3d .assi-logo-box{visibility:hidden}
+#assinatura.c3d .assi-texto{top:700px!important}
+#assinatura.c3d .pg{cursor:grab}
+
+/* v8 · página de vídeo com troca (assets/video-troca.js) */
+.vt .vt-tela video{background:#05070d}
+.vt .vt-ctl{position:absolute;right:16px;bottom:22px;z-index:4;display:flex;gap:10px}
+.vt .vt-b{padding:12px 18px;border-radius:999px;border:1px solid rgba(245,247,251,.45);background:rgba(11,18,34,.62);backdrop-filter:blur(8px);color:#F5F7FB;font:600 14px/1 Manrope,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .25s,border-color .25s}
+.vt .vt-b:hover{background:rgba(31,111,255,.55);border-color:rgba(140,190,255,.8)}
+.vt .vt-barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(245,247,251,.12);z-index:4;cursor:pointer}
+.vt .vt-barra i{display:block;height:100%;width:0;background:#7AA2FF}
+.vt .vt-info{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.vt .vt-info.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.vt .vt-ficha{display:grid;grid-template-columns:120px 1fr;gap:12px 18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(141,151,173,.28);font:500 16px/1.45 Manrope,sans-serif}
+.vt .vt-ficha dt{font:700 12px/1.9 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8D97AD}
+.vt .vt-ficha dd{margin:0;color:rgba(245,247,251,.9)}
+.vt .vt-lista{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.vt .vt-mini{position:relative;height:150px;cursor:pointer;border-radius:6px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.vt .vt-mini img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.82)}
+.vt .vt-mini:hover img{transform:scale(1.05);filter:none}
+.vt .vt-mini.on{outline-color:#7AA2FF}
+.vt .vt-mini.on img{filter:none}
+.vt .vt-mini span{position:absolute;left:12px;bottom:10px;font:600 14px/1 Manrope,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.vt .vt-mini i{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(245,247,251,.92);display:grid;place-items:center;font-style:normal;color:#0B1222;font-size:14px}
+.vt .vt-mini.on i{background:#7AA2FF;color:#fff}
+.estatico .vt .vt-ctl,.estatico .vt .vt-barra{display:none}
