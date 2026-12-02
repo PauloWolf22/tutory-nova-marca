@@ -14,7 +14,7 @@
   addEventListener('resize', tam); tam();
 
   // rede: cada camada é um "ladrilho" de TxT que se repete; profundidade define tamanho, brilho e parallax
-  var T = 1400, CAM = [ {p:.18, n:70, r:1.1, a:.35, lig:190}, {p:.42, n:60, r:1.7, a:.55, lig:230}, {p:.85, n:36, r:2.6, a:.8, lig:290} ];
+  var T = 1600, CAM = [ {p:.15, n:34, r:.8, a:.28, lig:230}, {p:.35, n:26, r:1.0, a:.38, lig:270}, {p:.6, n:14, r:1.3, a:.48, lig:320} ];
   var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   CAM.forEach(function(L){
     L.nos = []; for (var i = 0; i < L.n; i++) L.nos.push({x: rnd()*T, y: rnd()*T, f: rnd()*6.28, v: (.2 + rnd()*.5)});
@@ -36,7 +36,7 @@
     CAM.forEach(function(L, li){ if (li === 0) return;
       for (var i = 0; i < qtd * (li === 2 ? 1 : 2); i++){
         var k = Math.floor(rnd() * L.ar.length), e = L.ar[k]; if (!e) continue;
-        pulsos.push({li: li, e: k, ida: rnd() < .5, t: -rnd() * .35, vel: 1.4 + rnd() * 1.4, saltos: 2 + Math.floor(rnd() * 3), forca: forca});
+        pulsos.push({li: li, e: k, ida: rnd() < .5, t: -rnd() * .35, vel: .7 + rnd() * .5, saltos: 1 + Math.floor(rnd() * 2), forca: forca});
       }
     });
   }
@@ -45,7 +45,7 @@
       var p = alvo(st); de = {x: cam.x, y: cam.y}; para = p;
       var dist = Math.hypot(p.x - de.x, p.y - de.y);
       dur = 1200 + Math.min(1500, Math.max(0, Math.log(Math.max(1, dist / 1920 * .9))) * 560); t0 = performance.now(); voando = true;
-      disparar(14 + Math.min(30, dist / 400), 1);
+      disparar(3 + Math.min(4, dist / 2500), .7);
     } });
   });
   document.querySelectorAll('.st').forEach(function(st){ obs.observe(st, {attributes:true, attributeFilter:['class'], attributeOldValue:true}); });
@@ -56,9 +56,9 @@
     var vel = 0;
     if (voando){ var t = Math.min(1, (agora - t0) / dur), e = ease(t);
       var nx = de.x + (para.x - de.x) * e, ny = de.y + (para.y - de.y) * e; vel = Math.hypot(nx - cam.x, ny - cam.y); cam.x = nx; cam.y = ny;
-      cV.style.opacity = Math.sin(Math.PI * t) * .85; if (t >= 1){ voando = false; cV.style.opacity = 0; } }
-    if (!voando && agora - ultimoIdle > 2600 && !reduz){ ultimoIdle = agora; disparar(2, .55); }
-    desenha(gF, agora, .55, false); if (voando) desenha(gV, agora, 1, true);
+      if (t >= 1){ voando = false; } }
+    if (!voando && agora - ultimoIdle > 9000 && !reduz){ ultimoIdle = agora; disparar(1, .45); }
+    desenha(gF, agora, .5, false); 
     requestAnimationFrame(quadro);
   }
   function desenha(g, agora, intens, brilho){
@@ -66,27 +66,25 @@
     CAM.forEach(function(L, li){
       var ox = (-(cam.x * L.p * .55) % T + T) % T, oy = (-(cam.y * L.p * .55) % T + T) % T, k = s * (.7 + L.p * .5);
       var reps = []; for (var rx = -1; rx <= Math.ceil(W / (T * k)); rx++) for (var ry = -1; ry <= Math.ceil(H / (T * k)); ry++) reps.push([rx, ry]);
-      g.lineWidth = (brilho ? 1.4 : .9) * (.6 + L.p); g.strokeStyle = 'rgba(122,162,255,' + (L.a * .32 * intens) + ')';
+      g.lineWidth = .5 + L.p * .4; g.strokeStyle = 'rgba(161,195,225,' + (L.a * .55 * intens) + ')';
       g.beginPath();
       reps.forEach(function(r){ var bx = (r[0] * T + ox) * k, by = (r[1] * T + oy) * k;
-        L.ar.forEach(function(e){ var n = L.nos[e.a], dxo = Math.sin(tm * n.v + n.f) * 6, dyo = Math.cos(tm * n.v * .8 + n.f) * 6;
+        L.ar.forEach(function(e){ var n = L.nos[e.a], dxo = Math.sin(tm * n.v * .5 + n.f) * 4, dyo = Math.cos(tm * n.v * .4 + n.f) * 4;
           var x1 = bx + (n.x + dxo) * k, y1 = by + (n.y + dyo) * k; g.moveTo(x1, y1); g.lineTo(x1 + e.dx * k, y1 + e.dy * k); }); });
       g.stroke();
-      g.fillStyle = 'rgba(190,214,255,' + (L.a * .8 * intens) + ')';
+      g.fillStyle = 'rgba(200,218,240,' + (L.a * 1.2 * intens) + ')';
       reps.forEach(function(r){ var bx = (r[0] * T + ox) * k, by = (r[1] * T + oy) * k;
-        L.nos.forEach(function(n){ var x = bx + (n.x + Math.sin(tm * n.v + n.f) * 6) * k, y = by + (n.y + Math.cos(tm * n.v * .8 + n.f) * 6) * k;
-          if (x < -20 || y < -20 || x > W + 20 || y > H + 20) return; var rr = L.r * (.8 + .3 * Math.sin(tm * 1.7 + n.f)) * (brilho ? 1.4 : 1);
+        L.nos.forEach(function(n){ var x = bx + (n.x + Math.sin(tm * n.v * .5 + n.f) * 4) * k, y = by + (n.y + Math.cos(tm * n.v * .4 + n.f) * 4) * k;
+          if (x < -20 || y < -20 || x > W + 20 || y > H + 20) return; var rr = L.r;
           g.beginPath(); g.arc(x, y, rr, 0, 6.29); g.fill(); }); });
       // impulsos: um ponto de luz correndo pela ligação, com rastro
       pulsos.forEach(function(P){ if (P.li !== li || P.t < 0 || P.t > 1) return; var e = L.ar[P.e]; if (!e) return;
         var n = L.nos[e.a], u = P.ida ? P.t : 1 - P.t;
         reps.forEach(function(r){ var bx = (r[0] * T + ox) * k, by = (r[1] * T + oy) * k, x1 = bx + n.x * k, y1 = by + n.y * k;
           var x = x1 + e.dx * k * u, y = y1 + e.dy * k * u; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
-          var grd = g.createRadialGradient(x, y, 0, x, y, 14 * k * (1 + L.p));
-          grd.addColorStop(0, 'rgba(230,240,255,' + (.95 * P.forca * intens) + ')'); grd.addColorStop(1, 'rgba(122,162,255,0)');
-          g.fillStyle = grd; g.beginPath(); g.arc(x, y, 14 * k * (1 + L.p), 0, 6.29); g.fill();
-          g.strokeStyle = 'rgba(160,200,255,' + (.6 * P.forca * intens) + ')'; g.lineWidth = 1.6 * (.6 + L.p);
-          var u0 = Math.max(0, Math.min(1, P.ida ? P.t - .25 : 1 - P.t + .25));
+          g.fillStyle = 'rgba(220,232,250,' + (.7 * P.forca * intens) + ')'; g.beginPath(); g.arc(x, y, 1.6 + L.p, 0, 6.29); g.fill();
+          g.strokeStyle = 'rgba(180,205,240,' + (.35 * P.forca * intens) + ')'; g.lineWidth = .8 + L.p * .5;
+          var u0 = Math.max(0, Math.min(1, P.ida ? P.t - .12 : 1 - P.t + .12));
           g.beginPath(); g.moveTo(x1 + e.dx * k * u0, y1 + e.dy * k * u0); g.lineTo(x, y); g.stroke(); }); });
     });
     if (g === gF){ // avança os impulsos uma vez por quadro (no desenho do fundo)
