@@ -14,7 +14,7 @@
   addEventListener('resize', tam); tam();
 
   // rede: cada camada é um "ladrilho" de TxT que se repete; profundidade define tamanho, brilho e parallax
-  var T = 1600, CAM = [ {p:.15, n:34, r:.8, a:.28, lig:230}, {p:.35, n:26, r:1.0, a:.38, lig:270}, {p:.6, n:14, r:1.3, a:.48, lig:320} ];
+  var T = 1600, CAM = [ {p:.15, n:22, r:.7, a:.22, lig:250}, {p:.35, n:16, r:.9, a:.3, lig:300}, {p:.6, n:9, r:1.1, a:.38, lig:340} ];
   var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   CAM.forEach(function(L){
     L.nos = []; for (var i = 0; i < L.n; i++) L.nos.push({x: rnd()*T, y: rnd()*T, f: rnd()*6.28, v: (.2 + rnd()*.5)});
@@ -45,7 +45,7 @@
       var p = alvo(st); de = {x: cam.x, y: cam.y}; para = p;
       var dist = Math.hypot(p.x - de.x, p.y - de.y);
       dur = 1200 + Math.min(1500, Math.max(0, Math.log(Math.max(1, dist / 1920 * .9))) * 560); t0 = performance.now(); voando = true;
-      disparar(3 + Math.min(4, dist / 2500), .7);
+      disparar(1 + Math.min(2, dist / 4000), .45);
     } });
   });
   document.querySelectorAll('.st').forEach(function(st){ obs.observe(st, {attributes:true, attributeFilter:['class'], attributeOldValue:true}); });
@@ -57,7 +57,7 @@
     if (voando){ var t = Math.min(1, (agora - t0) / dur), e = ease(t);
       var nx = de.x + (para.x - de.x) * e, ny = de.y + (para.y - de.y) * e; vel = Math.hypot(nx - cam.x, ny - cam.y); cam.x = nx; cam.y = ny;
       if (t >= 1){ voando = false; } }
-    if (!voando && agora - ultimoIdle > 9000 && !reduz){ ultimoIdle = agora; disparar(1, .45); }
+    
     desenha(gF, agora, .5, false); 
     requestAnimationFrame(quadro);
   }
@@ -66,13 +66,13 @@
     CAM.forEach(function(L, li){
       var ox = (-(cam.x * L.p * .55) % T + T) % T, oy = (-(cam.y * L.p * .55) % T + T) % T, k = s * (.7 + L.p * .5);
       var reps = []; for (var rx = -1; rx <= Math.ceil(W / (T * k)); rx++) for (var ry = -1; ry <= Math.ceil(H / (T * k)); ry++) reps.push([rx, ry]);
-      g.lineWidth = .5 + L.p * .4; g.strokeStyle = 'rgba(161,195,225,' + (L.a * .55 * intens) + ')';
+      g.lineWidth = .5 + L.p * .4; g.strokeStyle = 'rgba(161,195,225,' + (L.a * .32 * intens) + ')';
       g.beginPath();
       reps.forEach(function(r){ var bx = (r[0] * T + ox) * k, by = (r[1] * T + oy) * k;
         L.ar.forEach(function(e){ var n = L.nos[e.a], dxo = Math.sin(tm * n.v * .5 + n.f) * 4, dyo = Math.cos(tm * n.v * .4 + n.f) * 4;
           var x1 = bx + (n.x + dxo) * k, y1 = by + (n.y + dyo) * k; g.moveTo(x1, y1); g.lineTo(x1 + e.dx * k, y1 + e.dy * k); }); });
       g.stroke();
-      g.fillStyle = 'rgba(200,218,240,' + (L.a * 1.2 * intens) + ')';
+      g.fillStyle = 'rgba(200,218,240,' + (L.a * .7 * intens) + ')';
       reps.forEach(function(r){ var bx = (r[0] * T + ox) * k, by = (r[1] * T + oy) * k;
         L.nos.forEach(function(n){ var x = bx + (n.x + Math.sin(tm * n.v * .5 + n.f) * 4) * k, y = by + (n.y + Math.cos(tm * n.v * .4 + n.f) * 4) * k;
           if (x < -20 || y < -20 || x > W + 20 || y > H + 20) return; var rr = L.r;

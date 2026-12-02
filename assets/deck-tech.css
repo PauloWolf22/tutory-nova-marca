@@ -138,7 +138,7 @@ body.mostra-dock #hud{opacity:0}
 @media print{#zoomcar{display:none!important}}
 
 /* ligações neurais: a rede fica entre o fundo e os slides; no voo, uma camada de brilho passa por cima */
-#neural-fundo{opacity:.85}
+#neural-fundo{opacity:.7}
 #neural-voo{display:none}
 #neural-voo{transition:opacity .2s linear}
 @media print{#neural-fundo,#neural-voo{display:none!important}}
