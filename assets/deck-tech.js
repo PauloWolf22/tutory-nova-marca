@@ -27,7 +27,7 @@
 
   // dock de capítulos
   var CAP = [['abertura','Abertura'],['pedido','Pedido'],['mural','Diagnóstico'],['conceito','Conceito'],['cor','Sistema'],['m1','Modelos'],
-             ['video','Vídeo'],['ideias','Ideias'],['implantar','Implantar'],['resumo','2027']];
+             ['ideias','Ideias'],['video','Vídeo'],['implantar','Implantar'],['resumo','2027']];
   var ordem = sts.map(function(s){ return s.id; });
   var dock = document.createElement('nav'); dock.id = 'dock';
   CAP.forEach(function(c){ if (ordem.indexOf(c[0]) < 0) return; var a = document.createElement('a'); a.href = '#' + c[0]; a.textContent = c[1]; a.dataset.id = c[0];
