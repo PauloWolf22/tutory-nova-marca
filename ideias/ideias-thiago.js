@@ -1,5 +1,5 @@
 /* =====================================================================
-   IDEIAS DE VÍDEO · THIAGO (video maker)
+   IDEIAS DE VÍDEO · THIAGO (videomaker)
    Este arquivo alimenta a área "Ideias de vídeo" da apresentação.
    Para preencher, basta escrever entre as aspas. O que ficar vazio ('')
    aparece na página como espaço "a preencher".
@@ -36,13 +36,13 @@ window.IDEIAS_THIAGO = {
     { titulo: 'História de parceiro: Nate Robertson', fonte: 'Base44 · YouTube · 3 min 35 s', link: 'https://www.youtube.com/watch?v=9J4wuIQJFXs', midia: 'ideias/ref/9J4wuIQJFXs.jpg',
       levar: 'o depoimento sentado, com cortes para a tela real e legenda grande.' },
     { titulo: 'O "Não" morreu', fonte: 'Base44 · YouTube · 45 s', link: 'https://www.youtube.com/watch?v=kkKpOvcQJEE', midia: 'ideias/ref/kkKpOvcQJEE.jpg',
-      levar: 'o manifesto em montagem: frases curtas e uma pessoa diferente a cada corte.' },
+      levar: 'o manifesto em montagem, com frases curtas e uma pessoa diferente a cada corte.' },
     { titulo: 'É um aplicativo para você (Super Bowl)', fonte: 'Base44 · YouTube · 56 s', link: 'https://www.youtube.com/watch?v=kLdaIxDM-_Y', midia: 'ideias/ref/kLdaIxDM-_Y.jpg',
       levar: 'o humor de escritório com elenco grande e o ritmo de piada rápida.' },
     { titulo: 'Produza mais rápido com um Superagente', fonte: 'Base44 · YouTube · 1 min 2 s', link: 'https://www.youtube.com/watch?v=nzx7rbeZqMQ', midia: 'ideias/ref/nzx7rbeZqMQ.jpg',
       levar: 'a narração em primeira pessoa com cartões de interface (mensagens, arquivos) entrando na tela.' },
     { titulo: 'Lindo desde o primeiro prompt', fonte: 'Base44 · YouTube · 46 s', link: 'https://www.youtube.com/watch?v=SvvUu8bAgas', midia: 'ideias/ref/SvvUu8bAgas.jpg',
-      levar: 'a tipografia grande e a colagem de telas, para um filme de produto com a cara do novo brand.' }
+      levar: 'a tipografia grande e a colagem de telas, para um filme de produto com a cara da nova marca.' }
   ],
 
   // ---------- Fichas de ideia (uma página cada) ----------

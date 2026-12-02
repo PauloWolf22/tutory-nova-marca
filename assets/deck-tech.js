@@ -59,3 +59,26 @@
   });
   addEventListener('mouseleave', function(){ if (alvo) alvo.style.transform = ''; });
 })();
+
+/* ver as páginas dos carrosséis em tela cheia: clique abre; ← → passam; Esc ou clique fora fecha */
+(function(){
+  var ov = document.createElement('div'); ov.id = 'zoomcar';
+  ov.innerHTML = '<button class="zc-ant" aria-label="Anterior">‹</button><img alt=""><button class="zc-prox" aria-label="Próxima">›</button><div class="zc-n"></div><div class="zc-x">Esc para fechar</div>';
+  document.body.appendChild(ov);
+  var im = ov.querySelector('img'), lista = [], k = 0;
+  function mostra(){ im.src = lista[k].src; ov.querySelector('.zc-n').textContent = (k+1) + ' / ' + lista.length; }
+  function abre(imgs, i){ lista = imgs; k = i; mostra(); ov.classList.add('on'); }
+  function fecha(){ ov.classList.remove('on'); }
+  document.querySelectorAll('.grade-car').forEach(function(g){
+    var imgs = [].slice.call(g.querySelectorAll('img'));
+    imgs.forEach(function(el, i){ el.addEventListener('click', function(ev){ ev.stopPropagation(); abre(imgs, i); }); });
+  });
+  ov.addEventListener('click', function(ev){ ev.stopPropagation(); if (ev.target === ov || ev.target.classList.contains('zc-x')) fecha(); });
+  ov.querySelector('.zc-ant').addEventListener('click', function(ev){ ev.stopPropagation(); k = (k - 1 + lista.length) % lista.length; mostra(); });
+  ov.querySelector('.zc-prox').addEventListener('click', function(ev){ ev.stopPropagation(); k = (k + 1) % lista.length; mostra(); });
+  document.addEventListener('keydown', function(e){
+    if (!ov.classList.contains('on')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (e.key === 'Escape') fecha(); else if (e.key === 'ArrowRight') { k = (k + 1) % lista.length; mostra(); } else if (e.key === 'ArrowLeft') { k = (k - 1 + lista.length) % lista.length; mostra(); }
+  }, true);
+})();
