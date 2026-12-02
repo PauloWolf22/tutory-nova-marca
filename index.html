@@ -953,6 +953,11 @@ body.galeria .st.mod{opacity:1}
   document.addEventListener('touchend', function(e){ if (x0===null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx)>50) ir(passo(dx<0?1:-1)); x0 = null; });
   addEventListener('resize', function(){ if (cam) desenhar(cam); });
   addEventListener('hashchange', function(){ var k = idx(location.hash.slice(1)); if (k>=0 && k!==atual) ir(k, true); });
+  // trava de rolagem: o salto de âncora (#id), o Ctrl+F ou o Tab num link de outra página rolavam o documento e o deck ficava fora do centro
+  if (!document.documentElement.classList.contains('estatico')){
+    var zerar = function(){ if (scrollX || scrollY) scrollTo(0, 0); var vp = document.getElementById('vp'); if (vp && (vp.scrollTop || vp.scrollLeft)){ vp.scrollTop = 0; vp.scrollLeft = 0; } };
+    addEventListener('scroll', zerar, true); addEventListener('hashchange', function(){ zerar(); setTimeout(zerar, 0); }); addEventListener('load', zerar); zerar();
+  }
   addEventListener('beforeprint', function(){ sts.forEach(function(s){ s.classList.add('on'); s.style.visibility=''; }); });
   var ini = idx(location.hash.slice(1)); if (ini < 0 && /^#\d+$/.test(location.hash)) ini = parseInt(location.hash.slice(1),10)-1;
   // teste de voo: ?de=<estação> começa nela e voa para a do # depois de 800 ms
